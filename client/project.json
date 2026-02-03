@@ -1,0 +1,28 @@
+{
+  "name": "client",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "targets": {
+    "clean": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "dotnet clean Doctorly.Client.csproj",
+        "cwd": "client"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "dotnet build Doctorly.Client.csproj",
+        "cwd": "client"
+      },
+      "dependsOn": ["clean"]
+    },
+    "run": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "dotnet run --project Doctorly.Client.csproj",
+        "cwd": "client"
+      }
+    }
+  }
+}

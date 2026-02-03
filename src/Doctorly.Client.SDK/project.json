@@ -1,0 +1,41 @@
+{
+  "name": "client-sdk",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "targets": {
+    "clean": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "dotnet clean Doctorly.Client.SDK.csproj",
+        "cwd": "src/Doctorly.Client.SDK"
+      }
+    },
+    "generate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "echo Generating Doctorly Client SDK from API...",
+          "dotnet tool restore",
+          "dotnet nswag run nswag.json"
+        ],
+        "cwd": "src/Doctorly.Client.SDK",
+        "parallel": false
+      },
+      "dependsOn": ["api:run-detached"]
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "dotnet build Doctorly.Client.SDK.csproj",
+        "cwd": "src/Doctorly.Client.SDK"
+      }
+    },
+    "pack": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "dotnet pack Doctorly.Client.SDK.csproj -c Release",
+        "cwd": "src/Doctorly.Client.SDK"
+      },
+      "dependsOn": ["build"]
+    }
+  }
+}

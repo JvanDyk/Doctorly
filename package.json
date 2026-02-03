@@ -1,0 +1,37 @@
+{
+  "name": "doctorly",
+  "version": "1.0.0",
+  "description": "A professional calendar and appointment scheduling API built with .NET 5, implementing Domain-Driven Design (DDD) principles and clean architecture patterns.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "clean": "nx run-many --target=clean --all",
+    "clean:api": "nx run api:clean",
+    "clean:client": "nx run client:clean",
+    "clean:sdk": "nx run client-sdk:clean",
+    "build": "nx run-many --target=build --all",
+    "build:api": "nx run api:build",
+    "build:client": "nx run client:build",
+    "build:sdk": "nx run client-sdk:build",
+    "generate:sdk": "nx run client-sdk:generate",
+    "pack:sdk": "nx run client-sdk:pack",
+    "start": "nx run api:run",
+    "start:api": "nx run api:run",
+    "start:client": "nx run client:run",
+    "start:all": "concurrently \"npm run start:api\" \"npm run start:client\"",
+    "test": "nx run tests:test",
+    "test:unit": "dotnet test tests/Doctorly.Tests/Doctorly.Tests.csproj --filter Category=Unit",
+    "test:integration": "dotnet test tests/Doctorly.Tests/Doctorly.Tests.csproj --filter Category=Integration",
+    "test:watch": "dotnet watch test tests/Doctorly.Tests/Doctorly.Tests.csproj"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "nx": "^22.4.4"
+  }
+}

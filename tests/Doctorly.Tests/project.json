@@ -1,0 +1,29 @@
+{
+  "name": "tests",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "targets": {
+    "clean": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "dotnet clean Doctorly.Tests.csproj",
+        "cwd": "tests/Doctorly.Tests"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "dotnet build Doctorly.Tests.csproj",
+        "cwd": "tests/Doctorly.Tests"
+      },
+      "dependsOn": ["clean"]
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "dotnet test Doctorly.Tests.csproj --no-build --verbosity normal",
+        "cwd": "tests/Doctorly.Tests"
+      },
+      "dependsOn": ["build"]
+    }
+  }
+}

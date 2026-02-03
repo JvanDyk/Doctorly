@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Doctorly.API/Doctorly.API.csproj" />
+    <Project Path="src/Doctorly.Application/Doctorly.Application.csproj" />
+    <Project Path="src/Doctorly.Domain/Doctorly.Domain.csproj" />
+    <Project Path="src/Doctorly.Infrastructure/Doctorly.Infrastructure.csproj" />
+    <Project Path="src/Doctorly.Client.SDK/Doctorly.Client.SDK.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Doctorly.API.Tests/Doctorly.API.Tests.csproj" />
+    <Project Path="tests/Doctorly.Application.Tests/Doctorly.Application.Tests.csproj" />
+    <Project Path="tests/Doctorly.Domain.Tests/Doctorly.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
